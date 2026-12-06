@@ -16,7 +16,7 @@ Home Manager, via [flake-parts](https://flake.parts) and
 
 ## Apply
 
-`nh` is enabled by default with `NH_FLAKE` set to `~/.config/nix`:
+`nh` is enabled by default with `NH_FLAKE` set to `~/.config/dotfiles`:
 
 | Host | Command |
 | --- | --- |
