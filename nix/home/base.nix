@@ -8,6 +8,7 @@
     self.homeModules.dev
     self.homeModules.hyprland
     self.homeModules.apps
+    self.homeModules.rex
   ];
 
   shell.enable = lib.mkDefault true;
@@ -18,6 +19,10 @@
   hyprland.enable = lib.mkDefault false;
   chat.enable = lib.mkDefault false;
   music.enable = lib.mkDefault false;
+  rex = {
+    enable = lib.mkDefault true;
+    server.enable = lib.mkDefault false;
+  };
 }
 ;
 }

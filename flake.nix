@@ -23,6 +23,7 @@
       url = "github:mistralai/mistral-vibe";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     flake-parts = {
       url = "github:hercules-ci/flake-parts/ea2630b7470978622c7689a1ff75d2b389175399";
       inputs.nixpkgs-lib.follows = "nixpkgs";

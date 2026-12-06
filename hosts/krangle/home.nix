@@ -11,6 +11,7 @@
   hyprland.enable = true;
   music.enable = true;
   chat.enable = true;
+  rex.server.enable = true;
 }
 ;
 }
