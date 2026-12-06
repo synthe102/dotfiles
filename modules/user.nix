@@ -4,7 +4,7 @@
   ...
 }: let
   homePath =
-    if pkgs.stdenv.isDarwin
+    if pkgs.stdenv.hostPlatform.isDarwin
     then "/Users/${user.name}"
     else "/home/${user.name}";
 in {

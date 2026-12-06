@@ -4,8 +4,7 @@
   pkgs,
   inputs,
   ...
-}:
-{
+}: {
   imports = [
     ./kubernetes.nix
     ./git.nix
@@ -47,6 +46,10 @@
       wget
       uv
       inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
+      obsidian
+      bubblewrap
+      nix-output-monitor
+      opencode
     ];
   };
 }

@@ -6,7 +6,7 @@
   ...
 }:
 let
-  homePath = if pkgs.stdenv.isDarwin then "/Users/${user.name}" else "/home/${user.name}";
+  homePath = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user.name}" else "/home/${user.name}";
 in
 {
   options = {
@@ -71,6 +71,11 @@ in
 
     home.file.".local/bin/tmux-sessionizer" = {
       source = ./scripts/tmux-sessionizer.sh;
+      executable = true;
+    };
+
+    home.file.".local/bin/rex-sessionizer" = {
+      source = ./scripts/rex-sessionizer.sh;
       executable = true;
     };
 

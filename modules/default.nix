@@ -15,7 +15,10 @@
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
 
   # Necessary for using flakes on this system.
-  nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   programs.zsh.enable = true;
 

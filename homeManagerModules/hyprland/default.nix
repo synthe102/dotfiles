@@ -12,10 +12,15 @@
   options = {
     hyprland.enable = lib.mkEnableOption "enable hyprland";
   };
-  config = lib.mkIf config.hyprland.enable {
+  config = lib.mkMerge [
+    (lib.mkIf (!config.hyprland.enable) {
+      catppuccin.autoEnable = false;
+    })
+    (lib.mkIf config.hyprland.enable {
     programs.ghostty.enable = true;
     catppuccin = {
       enable = true;
+      autoEnable = true;
       atuin.enable = false;
     };
     gtk = {
@@ -88,5 +93,6 @@
       enable = true;
       systemd.enable = true;
     };
-  };
+  })
+  ];
 }
