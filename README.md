@@ -22,7 +22,6 @@ Run from this directory:
 | --- | --- |
 | `krangle` (NixOS laptop) | `sudo nixos-rebuild switch --flake .#krangle` |
 | `nixos` (WSL) | `sudo nixos-rebuild switch --flake .#nixos` |
-| `MacBook-Air-LeonardSuslian` (macOS) | `darwin-rebuild switch --flake .#MacBook-Air-LeonardSuslian` |
 
 Home Manager is embedded in the OS configs (`home-manager.*Modules.home-manager`),
 so no separate `home-manager switch` is needed.

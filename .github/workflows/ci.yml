@@ -36,7 +36,6 @@ jobs:
         builds:
           - {config: .#nixosConfigurations.krangle.config.system.build.toplevel, runs-on: ubuntu-latest}
           - {config: .#nixosConfigurations.nixos.config.system.build.toplevel, runs-on: ubuntu-latest}
-          - {config: .#darwinConfigurations."MacBook-Air-LeonardSuslian".system, runs-on: macos-latest}
     steps:
       - uses: actions/checkout@v7
 
