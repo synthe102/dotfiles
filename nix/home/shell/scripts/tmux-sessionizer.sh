@@ -3,7 +3,12 @@
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$(find ~/code ~/.config -mindepth 1 -maxdepth 1 -type d | fzf)
+    dirs=()
+    for d in @sessionizerDirs@; do
+        [[ -d $d ]] && dirs+=("$d")
+    done
+    (( ${#dirs[@]} > 0 )) || exit 0
+    selected=$(find "${dirs[@]}" -mindepth 1 -maxdepth 1 -type d | fzf)
 fi
 
 if [[ -z $selected ]]; then

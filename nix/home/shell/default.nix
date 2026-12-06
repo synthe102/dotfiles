@@ -5,15 +5,34 @@
   pkgs,
   lib,
   config,
-  user,
   ...
 }:
 let
-  homePath = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${user.name}" else "/home/${user.name}";
+  homePath = config.home.homeDirectory;
+  expandHome =
+    dir:
+    if dir == "~" then
+      homePath
+    else if lib.hasPrefix "~/" dir then
+      "${homePath}/${lib.removePrefix "~/" dir}"
+    else
+      dir;
+  sessionizerDirsShell = lib.escapeShellArgs (map expandHome config.shell.sessionizerDirs);
+  renderSessionizer =
+    path:
+    builtins.replaceStrings [ "@sessionizerDirs@" ] [ sessionizerDirsShell ] (builtins.readFile path);
 in
 {
   options = {
     shell.enable = lib.mkEnableOption "enable shell config";
+    shell.sessionizerDirs = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [
+        "~/code"
+        "~/.config"
+      ];
+      description = "Directories searched by rex-sessionizer and tmux-sessionizer.";
+    };
   };
 
   imports = [ self.homeModules."shell-darwin" ];
@@ -73,12 +92,12 @@ in
     };
 
     home.file.".local/bin/tmux-sessionizer" = {
-      source = ./scripts/tmux-sessionizer.sh;
+      text = renderSessionizer ./scripts/tmux-sessionizer.sh;
       executable = true;
     };
 
     home.file.".local/bin/rex-sessionizer" = {
-      source = ./scripts/rex-sessionizer.sh;
+      text = renderSessionizer ./scripts/rex-sessionizer.sh;
       executable = true;
     };
 

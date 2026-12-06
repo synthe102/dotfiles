@@ -1,37 +1,32 @@
 {
   self,
   inputs,
+  config,
   ...
 }:
 let
-  user = {
-    name = "synthe102";
-  };
+  userName = config.user.name;
 in
 {
   flake.darwinConfigurations."MacBook-Air-LeonardSuslian" = inputs.nix-darwin.lib.darwinSystem {
     system = "aarch64-darwin";
-    specialArgs = { inherit inputs user; };
     modules = [
-      (
-        {user, inputs, ...}: {
-          imports = [
-            self.darwinModules.base
-            self.darwinModules.extras
-          ];
-        
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.${user.name}.imports = [ self.homeModules.work-laptop ];
-            extraSpecialArgs = {inherit user inputs;};
-          };
-        
-          system.stateVersion = 4;
+      {
+        imports = [
+          self.darwinModules.base
+          self.darwinModules.extras
+        ];
 
-          nixpkgs.hostPlatform = "aarch64-darwin";
-        }
-      )
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          users.${userName}.imports = [ self.homeModules.work-laptop ];
+        };
+
+        system.stateVersion = 4;
+
+        nixpkgs.hostPlatform = "aarch64-darwin";
+      }
       inputs.home-manager.darwinModules.home-manager
     ];
   };

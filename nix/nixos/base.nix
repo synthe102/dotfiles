@@ -3,7 +3,6 @@
   flake.nixosModules."base" =
 {
   pkgs,
-  inputs,
   ...
 }:
 {

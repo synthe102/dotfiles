@@ -1,23 +1,19 @@
 {
   self,
   inputs,
+  config,
   ...
 }:
 let
-  user = {
-    name = "synthe102";
-  };
+  userName = config.user.name;
 in
 {
   flake.nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    specialArgs = { inherit inputs user; };
     modules = [
       (
         {
-          user,
           pkgs,
-          inputs,
           ...
         }: {
           imports = [
@@ -37,8 +33,7 @@ in
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            users.${user.name}.imports = [ self.homeModules.wsl ];
-            extraSpecialArgs = {inherit user inputs;};
+            users.${userName}.imports = [ self.homeModules.wsl ];
           };
 
           services.xserver.videoDrivers = ["nvidia"];

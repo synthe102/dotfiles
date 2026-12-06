@@ -2,8 +2,8 @@
 {
   flake.darwinModules."base" =
 {
+  lib,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -12,11 +12,9 @@
     self.darwinModules.cache
   ];
 
-  nix.package = pkgs.nix;
-
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
 
-  nix.settings.experimental-features = [
+  nix.settings.experimental-features = lib.mkDefault [
     "nix-command"
     "flakes"
   ];

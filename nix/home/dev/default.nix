@@ -5,7 +5,6 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }: {
   imports = [
@@ -16,7 +15,10 @@
   ];
 
   options = {
-    dev.enable = lib.mkEnableOption "enable neovim";
+    dev.enable = lib.mkEnableOption "enable dev tooling";
+    dev.mistralVibe.enable = lib.mkEnableOption "enable the standalone Mistral Vibe package" // {
+      default = true;
+    };
   };
 
   config = lib.mkIf config.dev.enable {
@@ -32,27 +34,34 @@
       enableZshIntegration = true;
       nix-direnv.enable = true;
     };
-    home.packages = with pkgs; [
-      devenv
-      nix-init
-      gnumake
-      docker-client
-      docker-credential-helpers
-      alejandra
-      google-cloud-sdk
-      unzip
-      btop
-      dive
-      tree
-      jq
-      gnused
-      wget
-      uv
-      inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
-      obsidian
-      nix-output-monitor
-      opencode
-    ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ bubblewrap ];
+    home.packages =
+      with pkgs;
+      [
+        rustup
+        devenv
+        nix-init
+        gnumake
+        docker-client
+        docker-credential-helpers
+        alejandra
+        nixfmt
+        google-cloud-sdk
+        unzip
+        btop
+        dive
+        tree
+        jq
+        gnused
+        wget
+        uv
+        obsidian
+        nix-output-monitor
+        opencode
+      ]
+      ++ lib.optional config.dev.mistralVibe.enable (
+        inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
+      )
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ bubblewrap ];
   };
 }
 ;

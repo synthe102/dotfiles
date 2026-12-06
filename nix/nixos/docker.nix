@@ -1,8 +1,10 @@
-{ self, inputs, ... }:
+{ config, ... }:
+let
+  userName = config.user.name;
+in
 {
   flake.nixosModules."docker" =
 {
-  user,
   pkgs,
   ...
 }:
@@ -12,7 +14,7 @@
     docker-credential-helpers
   ];
 
-  users.users.${user.name}.extraGroups = [ "docker" ];
+  users.users.${userName}.extraGroups = [ "docker" ];
 }
 ;
 }

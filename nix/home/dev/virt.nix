@@ -12,9 +12,7 @@
   };
 
   config = lib.mkIf config.dev.virt.enable {
-    home.packages = with pkgs; [
-      lima
-    ];
+    home.packages = with pkgs; [ ];
   };
 }
 ;

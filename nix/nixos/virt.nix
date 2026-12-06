@@ -1,9 +1,11 @@
-{ self, inputs, ... }:
+{ config, ... }:
+let
+  userName = config.user.name;
+in
 {
   flake.nixosModules."virt" =
 {
   pkgs,
-  user,
   ...
 }: {
   virtualisation.libvirtd = {
@@ -14,7 +16,7 @@
       swtpm.enable = true;
     };
   };
-  users.users.${user.name}.extraGroups = ["libvirtd"];
+  users.users.${userName}.extraGroups = ["libvirtd"];
 }
 ;
 }

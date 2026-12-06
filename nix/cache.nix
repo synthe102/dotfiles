@@ -1,11 +1,9 @@
-{ ... }:
+{ config, ... }:
 let
+  userName = config.user.name;
   cacheModule = {
-    user,
-    ...
-  }: {
     nix.settings = {
-      trusted-users = [ user.name ];
+      trusted-users = [ userName ];
 
       substituters = [
         "https://cache.nixos.org"

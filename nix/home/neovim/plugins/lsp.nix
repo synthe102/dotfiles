@@ -29,7 +29,7 @@
         };
         settings = {
           formatters_by_ft = {
-            nix = [ "alejandra" ];
+            nix = [ "nixfmt" ];
             terraform = [ "terraform_fmt" ];
             "_" = [ "lsp" ];
           };

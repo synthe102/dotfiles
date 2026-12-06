@@ -1,26 +1,33 @@
-{ ... }:
+{ config, lib, ... }:
 let
+  userName = config.user.name;
   userModule =
     {
-      user,
       pkgs,
       ...
     }:
     let
       homePath =
         if pkgs.stdenv.hostPlatform.isDarwin
-        then "/Users/${user.name}"
-        else "/home/${user.name}";
+        then "/Users/${userName}"
+        else "/home/${userName}";
     in
     {
-      users.users.${user.name} = {
-        name = user.name;
+      users.users.${userName} = {
+        name = userName;
         home = homePath;
         shell = pkgs.zsh;
       };
     };
 in
 {
-  flake.nixosModules.user = userModule;
-  flake.darwinModules.user = userModule;
+  options.user.name = lib.mkOption {
+    type = lib.types.str;
+    default = "synthe102";
+  };
+
+  config = {
+    flake.nixosModules.user = userModule;
+    flake.darwinModules.user = userModule;
+  };
 }

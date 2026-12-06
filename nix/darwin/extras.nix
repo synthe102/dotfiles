@@ -1,7 +1,7 @@
 { self, inputs, ... }:
 {
   flake.darwinModules."extras" =
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   # Workaround for nixpkgs#513019: direnv's checkPhase hangs on darwin
   # because cache.nixos.org serves zsh/fish with broken signatures and
@@ -12,9 +12,15 @@
     })
   ];
 
-  security.pam.services.sudo_local.touchIdAuth = true;
+  security.pam.services.sudo_local = {
+    # pam_reattach reattaches sudo to the GUI session so pam_tid can prompt
+    # for Touch ID from inside tmux/screen/SSH, not just login terminals.
+    reattach = true;
+    touchIdAuth = true;
+  };
+
   nix.gc = {
-    automatic = true;
+    automatic = lib.mkDefault true;
     interval = {
       Weekday = 0;
       Hour = 2;
@@ -24,7 +30,7 @@
   };
 
   nix.optimise = {
-    automatic = true;
+    automatic = lib.mkDefault true;
     interval = {
       Weekday = 0;
       Hour = 3;

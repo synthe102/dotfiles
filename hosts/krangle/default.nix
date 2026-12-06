@@ -1,22 +1,18 @@
 {
   self,
   inputs,
+  config,
   ...
 }:
 let
-  user = {
-    name = "synthe102";
-  };
+  userName = config.user.name;
 in
 {
   flake.nixosConfigurations.krangle = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
-    specialArgs = { inherit inputs user; };
     modules = [
       (
         {
-          user,
-          inputs,
           config,
           pkgs,
           ...
@@ -122,8 +118,7 @@ in
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            users.${user.name}.imports = [ self.homeModules.krangle ];
-            extraSpecialArgs = {inherit user inputs;};
+            users.${userName}.imports = [ self.homeModules.krangle ];
           };
         }
       )
