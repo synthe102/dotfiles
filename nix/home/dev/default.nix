@@ -50,10 +50,9 @@
       uv
       inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
       obsidian
-      bubblewrap
       nix-output-monitor
       opencode
-    ];
+    ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ bubblewrap ];
   };
 }
 ;

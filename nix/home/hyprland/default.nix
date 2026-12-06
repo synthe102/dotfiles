@@ -92,10 +92,7 @@
           );
       };
     };
-    programs.hyprpanel = {
-      enable = true;
-      systemd.enable = true;
-    };
+    # hyprpanel removed: archived upstream in nixpkgs (use wayle instead)
   })
   ];
 }
