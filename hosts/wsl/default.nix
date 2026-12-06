@@ -27,6 +27,13 @@ in
 
           users.defaultUserShell = pkgs.zsh;
 
+          # sshd so the Windows Rex client can reach the rex server in WSL
+          # via ssh:// (WSL2 localhost forwarding exposes it on Windows localhost).
+          services.openssh = {
+            enable = true;
+            settings.StrictModes = false; # home-manager symlinks authorized_keys into /nix/store (group-writable)
+          };
+
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
