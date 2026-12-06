@@ -7,18 +7,10 @@
 
   rex.server.enable = true;
 
-  # Formerly a hand-written ~/.ssh/config, now managed by home-manager.
   programs.ssh.matchBlocks = {
     "github.com" = {
       user = "git";
       identityFile = "~/.ssh/id_ed25519";
-    };
-    "open-nitro-ubuntu" = {
-      hostname = "10.30.1.10";
-      user = "ubuntu";
-      userKnownHostsFile = "/home/synthe102/.cache/open-nitro/baremetal-poc/known-hosts";
-      proxyCommand = "ssh -o BatchMode=yes -o ConnectTimeout=10 ubuntu@192.168.16.174 sudo -n ip netns exec on-metal-diag nc %h %p";
-      extraOptions.ConnectTimeout = "15";
     };
   };
 
