@@ -12,12 +12,20 @@ fi
 
 selected_name=$(basename "$selected" | tr . _)
 
-session_id=$(rex.exe ls --json | jq -r --arg name "$selected_name" \
+if grep -qi microsoft /proc/version 2>/dev/null; then
+    # rex.exe lives on the Windows PATH, which shells spawned by the rex server
+    # (systemd user env) don't have; fall back to its interop path.
+    rex_client=$(command -v rex.exe 2>/dev/null || echo /mnt/c/Users/Synthe/AppData/Local/Superlogical/Rex/rex.exe)
+else
+    rex_client=rex
+fi
+
+session_id=$("$rex_client" ls --json | jq -r --arg name "$selected_name" \
     'first(.sessions[] | select(.label == $name) | .session_id) // empty')
 
 if [[ -z $session_id ]]; then
-    session_id=$(rex.exe new "$selected_name" --shell=none --json -- wsl.exe --cd "$selected" | jq -r '.session_id')
+    session_id=$("$rex_client" new "$selected_name" -c "$selected" --json | jq -r '.session_id')
 fi
 
-rex.exe do session.select session_id="$session_id"
+"$rex_client" -S wsl do session.select session_id="$session_id"
 exit 0
