@@ -9,6 +9,7 @@
     self.homeModules.hyprland
     self.homeModules.apps
     self.homeModules.rex
+    self.homeModules.nh
   ];
 
   shell.enable = lib.mkDefault true;

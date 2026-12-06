@@ -16,12 +16,15 @@ Home Manager, via [flake-parts](https://flake.parts) and
 
 ## Apply
 
-Run from this directory:
+`nh` is enabled by default with `NH_FLAKE` set to `~/.config/nix`:
 
 | Host | Command |
 | --- | --- |
-| `krangle` (NixOS laptop) | `sudo nixos-rebuild switch --flake .#krangle` |
-| `nixos` (WSL) | `sudo nixos-rebuild switch --flake .#nixos` |
+| `krangle` (NixOS laptop) | `nh os switch -H krangle` |
+| `nixos` (WSL) | `nh os switch -H nixos` |
+
+When the local hostname already matches, `nh os switch` works from anywhere without `-H`.
+Before `nh` is installed on a fresh machine, run `sudo nixos-rebuild switch --flake .#<host>` from this directory.
 
 Home Manager is embedded in the OS configs (`home-manager.*Modules.home-manager`),
 so no separate `home-manager switch` is needed.
