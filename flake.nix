@@ -23,54 +23,27 @@
       url = "github:mistralai/mistral-vibe";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts/ea2630b7470978622c7689a1ff75d2b389175399";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    import-tree.url = "github:vic/import-tree";
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      nix-darwin,
-      nixos-wsl,
-      home-manager,
-      nixvim,
-      catppuccin,
-      mistral-vibe,
-      ...
-    }@inputs:
-    let
-      user = {
-        name = "synthe102";
-      };
-    in
-    {
-      # Build darwin flake using:
-      # $ darwin-rebuild build --flake .#simple
-      darwinConfigurations."MacBook-Air-LeonardSuslian" = nix-darwin.lib.darwinSystem {
-        system = "aarch64-darwin";
-        specialArgs = { inherit inputs user; };
-        modules = [
-          ./hosts/work-laptop/configuration.nix
-          home-manager.darwinModules.home-manager
-        ];
-      };
-      nixosConfigurations = {
-        krangle = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs user; };
-          modules = [
-            ./hosts/krangle/configuration.nix
-            home-manager.nixosModules.home-manager
-          ];
-        };
-        nixos = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs user; };
-          modules = [
-            ./hosts/wsl/configuration.nix
-            home-manager.nixosModules.home-manager
-            nixos-wsl.nixosModules.default
-          ];
-        };
-      };
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
+
+      # Dendritic: every .nix file under ./nix and ./hosts is a flake module
+      # that declares its outputs via `flake.<class>Modules.<name>` or
+      # `flake.<class>Configurations.<host>`.
+      imports = [
+        (inputs.import-tree ./nix)
+        (inputs.import-tree ./hosts)
+      ];
     };
 }
