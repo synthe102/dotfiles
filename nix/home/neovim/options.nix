@@ -19,7 +19,6 @@
 
       signcolumn = "yes";
 
-      # misc
       swapfile = false;
       undofile = true;
       incsearch = true;
@@ -27,7 +26,6 @@
       smartcase = true;
       updatetime = 100;
 
-      # tabs
       tabstop = 2;
       softtabstop = 2;
       shiftwidth = 2;

@@ -11,14 +11,13 @@
 
   nix.gc = {
     automatic = true;
-    dates = "Sun 02:00"; # Weekly on Sunday at 2 AM
+    dates = "Sun 02:00";
     options = "--delete-older-than 7d";
   };
 
-  # Optional: auto optimize store
   nix.optimise = {
     automatic = true;
-    dates = [ "Sun 03:00" ]; # Weekly on Sunday at 3 AM
+    dates = [ "Sun 03:00" ];
   };
 }
 ;

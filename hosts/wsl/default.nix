@@ -24,19 +24,19 @@ in
             self.nixosModules.base
             self.nixosModules.linux
           ];
-        
+
           users.defaultUserShell = pkgs.zsh;
-        
+
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
             users.${user.name}.imports = [ self.homeModules.wsl ];
             extraSpecialArgs = {inherit user inputs;};
           };
-        
+
           services.xserver.videoDrivers = ["nvidia"];
           hardware.nvidia.open = true;
-        
+
           # GPU passthrough into containers: `docker run --device nvidia.com/gpu=all`.
           # The module auto-enables CDI in the Docker daemon (Docker >= 25) and writes a
           # CDI spec to /run/cdi at boot. WSL specifics:
@@ -59,7 +59,7 @@ in
             # this off, only the WSL libs (which match the Windows driver) are loaded.
             mount-nvidia-docker-1-directories = false;
           };
-        
+
           environment.sessionVariables = {
             CUDA_PATH = "${pkgs.cudatoolkit}";
             EXTRA_LDFLAGS = "-L/lib -L${pkgs.linuxPackages.nvidia_x11}/lib";
@@ -71,50 +71,22 @@ in
             ];
             MESA_D3D12_DEFAULT_ADAPTER_NAME = "Nvidia";
           };
-        
-          # Populate /usr/bin and /bin (incl. /usr/bin/bash) for hardcoded shebangs.
+
           services.envfs.enable = false;
-        
+
           wsl = {
             enable = true;
             defaultUser = "synthe102";
             useWindowsDriver = true;
           };
-        
+
           wsl.wslConf = {
             automount = {
               enabled = true;
-        
-              # Keep this false: NixOS/systemd handles fileSystems entries.
               mountFsTab = true;
             };
-            #
-            # interop = {
-            #   # Keep Windows executable support.
-            #   enabled = true;
-            #
-            #   # Prevent WSL startup from translating C:\... PATH entries.
-            #   appendWindowsPath = false;
-            # };
           };
-        
-          # fileSystems."/mnt/c" = {
-          #   device = "C:";
-          #   fsType = "drvfs";
-          #
-          #   options = [
-          #     "metadata"
-          #     "uid=1000"
-          #     "gid=100"
-          #
-          #     # Do not make boot fail if Windows storage is temporarily unavailable.
-          #     "nofail"
-          #
-          #     # Mount on first access rather than during early startup.
-          #     # "x-systemd.automount"
-          #   ];
-          # };
-        
+
           system.stateVersion = "24.05";
         }
       )
