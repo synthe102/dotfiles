@@ -19,9 +19,9 @@ jobs:
 
       - uses: DeterminateSystems/nix-installer-action@main
         with:
-          # Runners are in k8s-01, so use the in-cluster niks3 cache directly.
+          # Public URL works from in-cluster runners too (Let's Encrypt cert via the internal gateway).
           extra_nix_config: |
-            substituters = http://niks3.niks3.svc https://cache.nixos.org
+            substituters = https://nix-cache.k8s-01.suslian.engineer https://cache.nixos.org
             trusted-public-keys = nix-cache.k8s-01.suslian.engineer-1:g49enbSMlFtaRTbO7GppXAvWmAcVK2rYwHyGEveoFeI= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
 
       - name: Run nix flake check
@@ -42,9 +42,9 @@ jobs:
 
       - uses: DeterminateSystems/nix-installer-action@main
         with:
-          # Runners are in k8s-01, so use the in-cluster niks3 cache directly.
+          # Public URL works from in-cluster runners too (Let's Encrypt cert via the internal gateway).
           extra_nix_config: |
-            substituters = http://niks3.niks3.svc https://cache.nixos.org
+            substituters = https://nix-cache.k8s-01.suslian.engineer https://cache.nixos.org
             trusted-public-keys = nix-cache.k8s-01.suslian.engineer-1:g49enbSMlFtaRTbO7GppXAvWmAcVK2rYwHyGEveoFeI= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
 
       - name: Build ${{ matrix.builds.config }}
