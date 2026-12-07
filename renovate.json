@@ -13,6 +13,10 @@
   },
   "packageRules": [
     {
+      "matchManagers": ["github-actions"],
+      "pinDigests": true
+    },
+    {
       "matchManagers": ["nix"],
       "groupName": "nix flake inputs",
       "schedule": ["before 9am on monday"],
