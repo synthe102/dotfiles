@@ -13,15 +13,16 @@ concurrency:
 jobs:
   flake-check:
     name: Flake Check
-    runs-on: ubuntu-latest
+    runs-on: gha-runner-synthe102-dotfiles
     steps:
       - uses: actions/checkout@v7
 
       - uses: DeterminateSystems/nix-installer-action@main
-
-      - uses: DeterminateSystems/magic-nix-cache-action@main
         with:
-          use-flakehub: false
+          # Runners are in k8s-01, so use the in-cluster niks3 cache directly.
+          extra_nix_config: |
+            substituters = http://niks3.niks3.svc https://cache.nixos.org
+            trusted-public-keys = nix-cache.k8s-01.suslian.engineer-1:g49enbSMlFtaRTbO7GppXAvWmAcVK2rYwHyGEveoFeI= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
 
       - name: Run nix flake check
         run: nix flake check --all-systems
@@ -34,16 +35,17 @@ jobs:
       fail-fast: false
       matrix:
         builds:
-          - {config: .#nixosConfigurations.krangle.config.system.build.toplevel, runs-on: ubuntu-latest}
-          - {config: .#nixosConfigurations.nixos.config.system.build.toplevel, runs-on: ubuntu-latest}
+          - {config: .#nixosConfigurations.krangle.config.system.build.toplevel, runs-on: gha-runner-synthe102-dotfiles}
+          - {config: .#nixosConfigurations.nixos.config.system.build.toplevel, runs-on: gha-runner-synthe102-dotfiles}
     steps:
       - uses: actions/checkout@v7
 
       - uses: DeterminateSystems/nix-installer-action@main
-
-      - uses: DeterminateSystems/magic-nix-cache-action@main
         with:
-          use-flakehub: false
+          # Runners are in k8s-01, so use the in-cluster niks3 cache directly.
+          extra_nix_config: |
+            substituters = http://niks3.niks3.svc https://cache.nixos.org
+            trusted-public-keys = nix-cache.k8s-01.suslian.engineer-1:g49enbSMlFtaRTbO7GppXAvWmAcVK2rYwHyGEveoFeI= cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
 
       - name: Build ${{ matrix.builds.config }}
         run: nix build ${{ matrix.builds.config }} --dry-run
