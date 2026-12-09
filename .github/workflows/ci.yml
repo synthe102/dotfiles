@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: DeterminateSystems/nix-installer-action@2559b44fed7d4fc978e8dd0e379661afb8b73590 # main
+      - uses: DeterminateSystems/nix-installer-action@420a879af347a08ffc8f16adc3d1c8a154d1b251 # main
         with:
           # Public URL works from in-cluster runners too (Let's Encrypt cert via the internal gateway).
           extra-conf: |
@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: DeterminateSystems/nix-installer-action@2559b44fed7d4fc978e8dd0e379661afb8b73590 # main
+      - uses: DeterminateSystems/nix-installer-action@420a879af347a08ffc8f16adc3d1c8a154d1b251 # main
         with:
           # Public URL works from in-cluster runners too (Let's Encrypt cert via the internal gateway).
           extra-conf: |
