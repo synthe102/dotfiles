@@ -15,7 +15,8 @@ in
         {
           pkgs,
           ...
-        }: {
+        }:
+        {
           imports = [
             self.nixosModules.base
             self.nixosModules.linux
@@ -36,7 +37,7 @@ in
             users.${userName}.imports = [ self.homeModules.wsl ];
           };
 
-          services.xserver.videoDrivers = ["nvidia"];
+          services.xserver.videoDrivers = [ "nvidia" ];
           hardware.nvidia.open = true;
 
           # GPU passthrough into containers: `docker run --device nvidia.com/gpu=all`.
@@ -50,7 +51,7 @@ in
             enable = true;
             discovery-mode = "wsl";
             suppressNvidiaDriverAssertion = true;
-            disable-hooks = [];
+            disable-hooks = [ ];
             # On WSL nvidia-smi is wired in by the create-symlinks hook above; leaving
             # mount-nvidia-executables on as well makes both fight over /usr/bin/nvidia-smi
             # ("device or resource busy"), so disable the bind-mount path.

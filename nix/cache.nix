@@ -3,6 +3,8 @@ let
   userName = config.user.name;
   cacheModule = {
     nix.settings = {
+      eval-cache = true;
+
       trusted-users = [ userName ];
 
       substituters = [
