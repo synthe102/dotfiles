@@ -1,9 +1,7 @@
-{ self, inputs, ... }:
+{ ... }:
 {
-  flake.homeModules."neovim-snacks" =
-{
-  programs.nixvim = {
-    plugins.snacks = {
+  flake.homeModules.neovim-snacks = {
+    programs.nixvim.plugins.snacks = {
       enable = true;
       settings = {
         indent.enabled = true;
@@ -11,6 +9,4 @@
       };
     };
   };
-}
-;
 }

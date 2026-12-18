@@ -1,68 +1,64 @@
 { self, inputs, ... }:
 {
-  flake.homeModules."dev" =
-{
-  lib,
-  config,
-  pkgs,
-  ...
-}: {
-  imports = [
-    self.homeModules."dev-kubernetes"
-    self.homeModules."dev-git"
-    self.homeModules."dev-virt"
-    self.homeModules."dev-iac"
-  ];
+  flake.homeModules.dev =
+    {
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
+    {
+      imports = [
+        self.homeModules.dev-kubernetes
+        self.homeModules.dev-git
+        self.homeModules.dev-iac
+      ];
 
-  options = {
-    dev.enable = lib.mkEnableOption "enable dev tooling";
-    dev.mistralVibe.enable = lib.mkEnableOption "enable the standalone Mistral Vibe package" // {
-      default = true;
-    };
-  };
+      options = {
+        dev.enable = lib.mkEnableOption "enable dev tooling";
+        dev.mistralVibe.enable = lib.mkEnableOption "enable the standalone Mistral Vibe package" // {
+          default = true;
+        };
+      };
 
-  config = lib.mkIf config.dev.enable {
-    dev = {
-      git.enable = lib.mkDefault true;
-      kubernetes.enable = lib.mkDefault true;
-      virt.enable = lib.mkDefault true;
-      iac.enable = lib.mkDefault true;
-    };
+      config = lib.mkIf config.dev.enable {
+        dev = {
+          git.enable = lib.mkDefault true;
+          kubernetes.enable = lib.mkDefault true;
+          iac.enable = lib.mkDefault true;
+        };
 
-    programs.direnv = {
-      enable = true;
-      enableZshIntegration = true;
-      nix-direnv.enable = true;
+        programs.direnv = {
+          enable = true;
+          enableZshIntegration = true;
+          nix-direnv.enable = true;
+        };
+        home.packages =
+          with pkgs;
+          [
+            rustup
+            devenv
+            nix-init
+            gnumake
+            docker-client
+            alejandra
+            nixfmt
+            google-cloud-sdk
+            unzip
+            dive
+            tree
+            jq
+            gnused
+            wget
+            uv
+            obsidian
+            nix-output-monitor
+            opencode
+          ]
+          ++ lib.optional config.dev.mistralVibe.enable (
+            inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
+          )
+          ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ bubblewrap ];
+      };
     };
-    home.packages =
-      with pkgs;
-      [
-        rustup
-        devenv
-        nix-init
-        gnumake
-        docker-client
-        docker-credential-helpers
-        alejandra
-        nixfmt
-        google-cloud-sdk
-        unzip
-        btop
-        dive
-        tree
-        jq
-        gnused
-        wget
-        uv
-        obsidian
-        nix-output-monitor
-        opencode
-      ]
-      ++ lib.optional config.dev.mistralVibe.enable (
-        inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
-      )
-      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ bubblewrap ];
-  };
-}
-;
 }

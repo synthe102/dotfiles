@@ -12,10 +12,7 @@ in
     system = "x86_64-linux";
     modules = [
       (
-        {
-          pkgs,
-          ...
-        }:
+        { pkgs, ... }:
         {
           imports = [
             self.nixosModules.base
@@ -79,7 +76,7 @@ in
 
           wsl = {
             enable = true;
-            defaultUser = "synthe102";
+            defaultUser = userName;
             useWindowsDriver = true;
           };
 

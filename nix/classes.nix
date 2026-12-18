@@ -6,20 +6,24 @@
     flake.darwinModules = lib.mkOption {
       type = lib.types.lazyAttrsOf lib.types.deferredModule;
       default = { };
-      apply = lib.mapAttrs (k: v: {
-        _class = "darwin";
-        _file = "${toString moduleLocation}#darwinModules.${k}";
-        imports = [ v ];
-      });
+      apply = lib.mapAttrs (
+        k: v: {
+          _class = "darwin";
+          _file = "${toString moduleLocation}#darwinModules.${k}";
+          imports = [ v ];
+        }
+      );
     };
     flake.homeModules = lib.mkOption {
       type = lib.types.lazyAttrsOf lib.types.deferredModule;
       default = { };
-      apply = lib.mapAttrs (k: v: {
-        _class = "homeManager";
-        _file = "${toString moduleLocation}#homeModules.${k}";
-        imports = [ v ];
-      });
+      apply = lib.mapAttrs (
+        k: v: {
+          _class = "homeManager";
+          _file = "${toString moduleLocation}#homeModules.${k}";
+          imports = [ v ];
+        }
+      );
     };
   };
 }
