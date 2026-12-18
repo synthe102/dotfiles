@@ -1,11 +1,9 @@
-{ self, inputs, ... }:
+{ self, ... }:
 {
-  flake.homeModules."apps" =
-{...}: {
-  imports = [
-    self.homeModules."apps-chat"
-    self.homeModules."apps-music"
-  ];
-}
-;
+  flake.homeModules.apps = {
+    imports = [
+      self.homeModules.apps-chat
+      self.homeModules.apps-music
+    ];
+  };
 }

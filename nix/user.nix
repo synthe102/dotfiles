@@ -7,10 +7,7 @@ let
       ...
     }:
     let
-      homePath =
-        if pkgs.stdenv.hostPlatform.isDarwin
-        then "/Users/${userName}"
-        else "/home/${userName}";
+      homePath = if pkgs.stdenv.hostPlatform.isDarwin then "/Users/${userName}" else "/home/${userName}";
     in
     {
       users.users.${userName} = {
@@ -21,9 +18,15 @@ let
     };
 in
 {
-  options.user.name = lib.mkOption {
-    type = lib.types.str;
-    default = "synthe102";
+  options.user = {
+    name = lib.mkOption {
+      type = lib.types.str;
+      default = "synthe102";
+    };
+    email = lib.mkOption {
+      type = lib.types.str;
+      default = "leonard@suslian.engineer";
+    };
   };
 
   config = {

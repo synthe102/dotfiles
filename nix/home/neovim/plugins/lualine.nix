@@ -1,9 +1,7 @@
-{ self, inputs, ... }:
+{ ... }:
 {
-  flake.homeModules."neovim-lualine" =
-{
-  programs.nixvim = {
-    plugins.lualine = {
+  flake.homeModules.neovim-lualine = {
+    programs.nixvim.plugins.lualine = {
       enable = true;
       settings.options = {
         globalstatus = true;
@@ -18,6 +16,4 @@
       };
     };
   };
-}
-;
 }

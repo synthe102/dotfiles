@@ -25,7 +25,7 @@
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     flake-parts = {
-      url = "github:hercules-ci/flake-parts/63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc";
+      url = "github:hercules-ci/flake-parts/main";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     import-tree.url = "github:vic/import-tree";
