@@ -45,6 +45,11 @@ in
                 name = userName;
                 email = userEmail;
               };
+              gpg = {
+                ssh = {
+                  allowedSignersFile = "~/.ssh/allowed_signers";
+                };
+              };
               safe.directory = "*";
               url = {
                 "git@github.com:" = {
