@@ -8,19 +8,20 @@ let
   userName = config.user.name;
 in
 {
-  flake.nixosModules.krangle =
+  flake.nixosModules.workstation =
     { config, pkgs, ... }:
     {
       imports = [
-        self.nixosModules.krangle-hardware
+        self.nixosModules.workstation-hardware
+        self.nixosModules.workstation-disk
         self.nixosModules.base
       ];
 
       boot.loader.systemd-boot.enable = true;
-      boot.loader.efi.canTouchEfiVariables = true;
+      boot.loader.efi.canTouchEfiVariables = false;
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
-      networking.hostName = "krangle";
+      networking.hostName = "workstation";
       networking.networkmanager.enable = true;
 
       time.timeZone = "Europe/Paris";
@@ -39,6 +40,10 @@ in
         LC_TIME = "fr_FR.UTF-8";
       };
 
+      services.displayManager.defaultSession = "niri";
+      services.xserver.displayManager.lightdm.extraSeatDefaults = ''
+        user-session = ${config.services.displayManager.defaultSession}
+      '';
       services.xserver.enable = true;
       services.xserver.xkb = {
         layout = "us";
@@ -68,7 +73,7 @@ in
       };
 
       programs.firefox.enable = true;
-      programs.hyprland.enable = true;
+      programs.niri.enable = true;
 
       environment.systemPackages = with pkgs; [
         neovim
@@ -88,6 +93,7 @@ in
         package = config.boot.kernelPackages.nvidiaPackages.latest;
       };
       hardware.bluetooth.enable = true;
+      services.blueman.enable = true;
 
       fonts.packages = with pkgs; [ nerd-fonts.fira-code ];
 
@@ -96,14 +102,14 @@ in
       home-manager = {
         useGlobalPkgs = true;
         useUserPackages = true;
-        users.${userName}.imports = [ self.homeModules.krangle ];
+        users.${userName}.imports = [ self.homeModules.workstation ];
       };
     };
 
-  flake.nixosConfigurations.krangle = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.workstation = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
-      self.nixosModules.krangle
+      self.nixosModules.workstation
       inputs.home-manager.nixosModules.home-manager
     ];
   };

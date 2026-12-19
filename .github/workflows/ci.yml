@@ -49,4 +49,4 @@ jobs:
           server-url: https://nix-cache.k8s-01.suslian.engineer
 
       - name: Build NixOS toplevels
-        run: nix build .#nixosConfigurations.krangle.config.system.build.toplevel .#nixosConfigurations.nixos.config.system.build.toplevel
+        run: nix build .#nixosConfigurations.workstation.config.system.build.toplevel .#nixosConfigurations.nixos.config.system.build.toplevel
