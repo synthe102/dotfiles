@@ -1,14 +1,14 @@
 { self, ... }:
 {
-  flake.homeModules.krangle = {
+  flake.homeModules.workstation = {
     home.stateVersion = "24.05";
     programs.home-manager.enable = true;
 
     imports = [
       self.homeModules.base
+      self.homeModules.niri
     ];
 
-    hyprland.enable = true;
     music.enable = true;
     chat.enable = true;
     rex.server.enable = true;

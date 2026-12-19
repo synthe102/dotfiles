@@ -20,7 +20,7 @@ Home Manager, via [flake-parts](https://flake.parts) and
 
 | Host | Command |
 | --- | --- |
-| `krangle` (NixOS laptop) | `nh os switch -H krangle` |
+| `workstation` (NixOS desktop) | `nh os switch -H workstation` |
 | `nixos` (WSL) | `nh os switch -H nixos` |
 
 When the local hostname already matches, `nh os switch` works from anywhere without `-H`.
@@ -28,6 +28,17 @@ Before `nh` is installed on a fresh machine, run `sudo nixos-rebuild switch --fl
 
 Home Manager is embedded in the OS configs (`home-manager.*Modules.home-manager`),
 so no separate `home-manager switch` is needed.
+
+## Workstation storage and boot
+
+`hosts/workstation/disk.nix` targets only the Sabrent Rocket by hardware ID.
+Disko's destroy mode erases that entire drive, including its EFI partition.
+A normal `nh os switch` does not repartition it.
+
+NixOS installs systemd-boot on the Sabrent's own EFI partition without changing
+EFI variables. Keep Windows Boot Manager first and select the Sabrent from the
+firmware boot menu for NixOS. If the firmware doesn't discover it automatically,
+add `\EFI\systemd\systemd-bootx64.efi` from the Sabrent as a boot option.
 
 ## Housekeeping
 
