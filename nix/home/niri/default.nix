@@ -20,6 +20,9 @@
         autoEnable = true;
         atuin.enable = false;
         waybar.enable = false; # custom style below
+        # tmux plugin is declared once in homeModules.shell (v3);
+        # don't let autoEnable inject a second copy
+        tmux.enable = false;
       };
       gtk = {
         enable = true;
