@@ -54,6 +54,7 @@
         flameshot
         wl-clipboard
         pavucontrol
+        playerctl
         pulseaudio # provides pactl (client only; daemon stays disabled, talks to pipewire-pulse)
         (pkgs.writeShellScriptBin "audio-switcher" ''
           # Rofi-based audio output switcher for PipeWire/PulseAudio
@@ -215,6 +216,10 @@
             "XF86AudioRaiseVolume".spawn = [ "pactl" "set-sink-volume" "@DEFAULT_SINK@" "+5%" ];
             "XF86AudioLowerVolume".spawn = [ "pactl" "set-sink-volume" "@DEFAULT_SINK@" "-5%" ];
             "XF86AudioMute".spawn = [ "pactl" "set-sink-mute" "@DEFAULT_SINK@" "toggle" ];
+            "XF86AudioPlay".spawn = [ "playerctl" "play-pause" ];
+            "XF86AudioStop".spawn = [ "playerctl" "stop" ];
+            "XF86AudioNext".spawn = [ "playerctl" "next" ];
+            "XF86AudioPrev".spawn = [ "playerctl" "previous" ];
           };
           _children = [
             # NOTE: waybar is already spawned by niri 26.04's default config
