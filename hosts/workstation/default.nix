@@ -57,7 +57,24 @@ in
       services.xserver.videoDrivers = [ "nvidia" ];
       console.keyMap = "us-acentos";
 
-      services.printing.enable = true;
+      services.printing = {
+        enable = true;
+        # Auto-create queues for printers discovered via mDNS/DNS-SD.
+        # Note: services.printing.browsed.enable defaults to
+        # services.avahi.enable, so Avahi below also starts cups-browsed.
+        browsedConf = ''
+          BrowseDNSSDSubTypes _cups,_print
+          BrowseRemoteProtocols all
+          CreateIPPPrinterQueues all
+        '';
+      };
+
+      # mDNS/Bonjour: discover network printers, resolve *.local names
+      services.avahi = {
+        enable = true;
+        nssmdns4 = true;
+        openFirewall = true;
+      };
 
       services.pulseaudio.enable = false;
       security.rtkit.enable = true;
