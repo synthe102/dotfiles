@@ -53,6 +53,27 @@
       home.packages = with pkgs; [
         flameshot
         wl-clipboard
+        pavucontrol
+        pulseaudio # provides pactl (client only; daemon stays disabled, talks to pipewire-pulse)
+        (pkgs.writeShellScriptBin "audio-switcher" ''
+          # Rofi-based audio output switcher for PipeWire/PulseAudio
+          sinks=$(pactl list sinks short | awk -F'\t' '{print $2}' | while read -r sink; do
+            desc=$(pactl list sinks | grep -A 20 "Name: $sink" | grep "Description:" | head -1 | cut -d: -f2- | xargs)
+            echo "$desc"
+          done)
+
+          chosen=$(echo "$sinks" | rofi -dmenu -p "Audio Output")
+
+          if [ -n "$chosen" ]; then
+            sink_name=$(pactl list sinks | grep -B 20 "Description:.*$chosen" | grep "Name:" | head -1 | cut -d: -f2 | xargs)
+            if [ -n "$sink_name" ]; then
+              pactl set-default-sink "$sink_name"
+              pactl list sink-inputs short | awk '{print $1}' | while read -r input; do
+                pactl move-sink-input "$input" "$sink_name" 2>/dev/null || true
+              done
+            fi
+          fi
+        '')
       ];
       programs.waybar = {
         enable = true;
@@ -63,11 +84,23 @@
             height = 36;
             modules-left = [ "niri/workspaces" ];
             modules-center = [ "clock" ];
-            modules-right = [ "niri/window" "tray" ];
+            modules-right = [ "niri/window" "pulseaudio" "tray" ];
             "niri/window".max-length = 40;
             clock = {
               format = "{:%H:%M  %a %d/%m}";
               tooltip-format = "{:%A %d %B %Y}";
+            };
+            pulseaudio = {
+              format = "{icon}  {volume}%";
+              format-muted = "󰝟  muted";
+              format-icons = {
+                default = [ "󰕿" "󰖀" "󰕾" ];
+              };
+              tooltip-format = "{desc}  {volume}%";
+              on-click = "pactl set-sink-mute @DEFAULT_SINK@ toggle";
+              on-click-middle = "audio-switcher";
+              on-click-right = "pavucontrol";
+              scroll-step = 1;
             };
           };
         };
@@ -89,6 +122,7 @@
           #workspaces,
           #window,
           #clock,
+          #pulseaudio,
           #tray {
             background: #1e1e2e;
             border-radius: 10px;
@@ -130,6 +164,19 @@
             padding: 0 14px;
           }
 
+          #pulseaudio {
+            color: #a6adc8;
+            padding: 0 12px;
+          }
+
+          #pulseaudio:hover {
+            color: #cdd6f4;
+          }
+
+          #pulseaudio.muted {
+            color: #f38ba8;
+          }
+
           #tray { padding: 0 8px; }
         '';
       };
@@ -163,6 +210,11 @@
             "Mod+Shift+S".spawn = [ "flameshot" "gui" ];
             "Mod+Shift+A".spawn = [ "flameshot" "full" ];
             "Mod+Shift+D".spawn = [ "flameshot" "screen" ];
+            "Mod+Shift+M".spawn = [ "pavucontrol" ];
+            "Mod+Shift+O".spawn = [ "audio-switcher" ];
+            "XF86AudioRaiseVolume".spawn = [ "pactl" "set-sink-volume" "@DEFAULT_SINK@" "+5%" ];
+            "XF86AudioLowerVolume".spawn = [ "pactl" "set-sink-volume" "@DEFAULT_SINK@" "-5%" ];
+            "XF86AudioMute".spawn = [ "pactl" "set-sink-mute" "@DEFAULT_SINK@" "toggle" ];
           };
           _children = [
             # NOTE: waybar is already spawned by niri 26.04's default config
