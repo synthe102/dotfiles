@@ -77,6 +77,9 @@ in
         ];
       };
 
+      # Passwordless sudo for wheel (this machine only)
+      security.sudo.wheelNeedsPassword = false;
+
       programs.firefox.enable = true;
       programs.niri.enable = true;
 
