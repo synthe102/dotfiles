@@ -48,7 +48,7 @@
       };
       programs.rofi = {
         enable = true;
-        font = "FiraCode Nerd Font Mono 14";
+        settings.font = "FiraCode Nerd Font Mono 14";
       };
       home.packages = with pkgs; [
         flameshot
