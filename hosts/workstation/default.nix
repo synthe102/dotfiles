@@ -9,16 +9,21 @@ let
 in
 {
   flake.nixosModules.workstation =
-    { config, pkgs, ... }:
+    { config, pkgs, lib, ... }:
     {
       imports = [
         self.nixosModules.workstation-hardware
         self.nixosModules.workstation-disk
         self.nixosModules.base
+        inputs.lanzaboote.nixosModules.lanzaboote
       ];
 
-      boot.loader.systemd-boot.enable = true;
+      boot.loader.systemd-boot.enable = lib.mkForce false;
       boot.loader.efi.canTouchEfiVariables = false;
+      boot.lanzaboote = {
+        enable = true;
+        pkiBundle = "/var/lib/sbctl";
+      };
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
       networking.hostName = "workstation";
@@ -75,9 +80,19 @@ in
       programs.firefox.enable = true;
       programs.niri.enable = true;
 
+      # NixOS's niri module already configures portals (gnome for screencast,
+      # gtk for file choosers). We only add the wlr backend and route
+      # Screenshot requests to it — xdg-desktop-portal-gnome cannot take
+      # screenshots outside GNOME Shell.
+      xdg.portal = {
+        extraPortals = [ pkgs.xdg-desktop-portal-wlr ];
+        config.niri."org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+      };
+
       environment.systemPackages = with pkgs; [
         neovim
         ghostty
+        sbctl
       ];
       environment.sessionVariables.NIXOS_OZONE_WL = "1";
 

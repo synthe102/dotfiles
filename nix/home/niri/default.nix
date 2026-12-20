@@ -10,7 +10,11 @@
     {
       imports = [ inputs.catppuccin.homeModules.catppuccin ];
 
-      programs.ghostty.enable = true;
+      programs.ghostty = {
+        enable = true;
+        # Suppress the "Copied to clipboard" toast on copy
+        settings."app-notifications" = "no-clipboard-copy";
+      };
       catppuccin = {
         enable = true;
         autoEnable = true;
@@ -43,6 +47,10 @@
         enable = true;
         font = "FiraCode Nerd Font Mono 14";
       };
+      home.packages = with pkgs; [
+        flameshot
+        wl-clipboard
+      ];
       programs.waybar = {
         enable = true;
         settings = {
@@ -149,6 +157,9 @@
               "-show"
               "drun"
             ];
+            "Mod+Shift+S".spawn = [ "flameshot" "gui" ];
+            "Mod+Shift+A".spawn = [ "flameshot" "full" ];
+            "Mod+Shift+D".spawn = [ "flameshot" "screen" ];
           };
           _children = [
             # NOTE: waybar is already spawned by niri 26.04's default config
