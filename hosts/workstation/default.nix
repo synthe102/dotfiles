@@ -107,6 +107,8 @@ in
         nvidiaSettings = true;
         package = config.boot.kernelPackages.nvidiaPackages.latest;
       };
+      # Allow non-root users to use GPU performance counters (e.g. for profiling)
+      boot.extraModprobeConfig = "options nvidia NVreg_RestrictProfilingToAdminUsers=0";
       hardware.bluetooth.enable = true;
       services.blueman.enable = true;
 
