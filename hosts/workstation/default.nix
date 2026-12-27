@@ -101,6 +101,10 @@ in
       programs.firefox.enable = true;
       programs.niri.enable = true;
       programs.solaar.enable = true;
+      programs.steam = {
+        enable = true;
+        extraCompatPackages = with pkgs; [ proton-ge-bin ];
+      };
 
       # NixOS's niri module already configures portals (gnome for screencast,
       # gtk for file choosers). We only add the wlr backend and route
