@@ -97,6 +97,8 @@
         platformTheme.name = "kvantum";
       };
       dconf.settings = {
+        # Silence Bluetooth device connected/disconnected notifications.
+        "org/blueman/general".plugin-list = [ "!ConnectionNotifier" ];
         "org/gnome/desktop/interface".color-scheme = "prefer-dark";
       };
       programs.rofi = {
