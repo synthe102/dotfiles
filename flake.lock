@@ -211,11 +211,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1797613919,
-        "narHash": "sha256-rraFrAqBwbtKldgseTV3F/VSdCgjoGI8NeGIPeqNYhU=",
+        "lastModified": 1798025512,
+        "narHash": "sha256-Jr0jh87Kdso+/gOH7TAIJZElKSw5OrUPnJ7IzuLpKIM=",
         "owner": "mistralai",
         "repo": "mistral-vibe",
-        "rev": "c3b1461b22133d2b6154b2ad0c54ca74c6c6320b",
+        "rev": "41cad90b80efbb33d2f6f6d23acca4cdef74d737",
         "type": "github"
       },
       "original": {
