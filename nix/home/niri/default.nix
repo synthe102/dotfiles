@@ -7,6 +7,59 @@
       pkgs,
       ...
     }:
+    let
+      asusOutput = "ASUSTek COMPUTER INC VG28UQL1A 1322131231233";
+      lgOutput = "LG Electronics LG SDQHD 208NTKF5F637";
+      startupLayout = pkgs.writeShellApplication {
+        name = "niri-startup-layout";
+        runtimeInputs = [
+          pkgs.jq
+          pkgs.niri
+        ];
+        text = ''
+          window_id() {
+            niri msg --json windows | jq -r --arg app_id "$1" \
+              '[.[] | select(.app_id == $app_id) | .id][0] // empty'
+          }
+
+          for _ in {1..120}; do
+            firefox=$(window_id firefox)
+            ghostty=$(window_id com.mitchellh.ghostty)
+            discord=$(window_id discord)
+            spotify=$(window_id spotify)
+
+            if [[ -n "$firefox" && -n "$ghostty" && -n "$discord" && -n "$spotify" ]]; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          if [[ -z "$firefox" || -z "$ghostty" || -z "$discord" || -z "$spotify" ]]; then
+            echo "niri-startup-layout: timed out waiting for application windows" >&2
+            exit 1
+          fi
+
+          # Full-width scrolling columns on the ASUS: Firefox, then Ghostty.
+          niri msg action focus-window --id "$firefox"
+          niri msg action move-column-to-index 1
+          niri msg action focus-window --id "$ghostty"
+          niri msg action move-column-to-index 2
+
+          # One full-width column on the LG: Discord above Spotify.
+          niri msg action focus-window --id "$discord"
+          niri msg action move-column-to-index 1
+          niri msg action focus-window --id "$spotify"
+          niri msg action move-column-to-index 2
+          niri msg action focus-window --id "$discord"
+          niri msg action consume-window-into-column
+          niri msg action set-column-width 100%
+          niri msg action set-window-height --id "$discord" 50%
+          niri msg action set-window-height --id "$spotify" 50%
+
+          niri msg action focus-window --id "$firefox"
+        '';
+      };
+    in
     {
       imports = [ inputs.catppuccin.homeModules.catppuccin ];
 
@@ -51,6 +104,7 @@
         settings.font = "FiraCode Nerd Font Mono 14";
       };
       home.packages = with pkgs; [
+        startupLayout
         flameshot
         wl-clipboard
         pavucontrol
@@ -222,11 +276,56 @@
             "XF86AudioPrev".spawn = [ "playerctl" "previous" ];
           };
           _children = [
-            # NOTE: waybar is already spawned by niri 26.04's default config
-            # (enableDefaultConfig), so no spawn-at-startup needed here.
+            # NOTE: waybar is already spawned by niri 26.04's default config.
+            { "spawn-at-startup"._args = [ "solaar" "--window" "hide" ]; }
+            { "spawn-at-startup"._args = [ "firefox" ]; }
+            {
+              "spawn-at-startup"._args = [
+                "env"
+                "GTK_IM_MODULE=gtk-im-context-simple"
+                "ghostty"
+                "--gtk-single-instance=false"
+              ];
+            }
+            { "spawn-at-startup"._args = [ "${pkgs.discord}/bin/Discord" ]; }
+            { "spawn-at-startup"._args = [ "spotify" ]; }
+            { "spawn-at-startup"._args = [ "${startupLayout}/bin/niri-startup-layout" ]; }
+            {
+              window-rule._children = [
+                { match._props.app-id = "^firefox$"; }
+                { exclude._props.title = "^Picture-in-Picture$"; }
+                { open-on-output = asusOutput; }
+                { open-maximized = true; }
+              ];
+            }
+            {
+              window-rule._children = [
+                { match._props.app-id = "^com\\.mitchellh\\.ghostty$"; }
+                { open-on-output = asusOutput; }
+                { open-maximized = true; }
+              ];
+            }
+            {
+              window-rule._children = [
+                { match._props.app-id = "^discord$"; }
+                { open-on-output = lgOutput; }
+                { default-column-width.proportion = 1.0; }
+                { default-window-height.proportion = 0.5; }
+                { default-column-display = "normal"; }
+              ];
+            }
+            {
+              window-rule._children = [
+                { match._props.app-id = "^spotify$"; }
+                { open-on-output = lgOutput; }
+                { default-column-width.proportion = 1.0; }
+                { default-window-height.proportion = 0.5; }
+                { default-column-display = "normal"; }
+              ];
+            }
             {
               output = {
-                _args = [ "LG Electronics LG SDQHD 208NTKF5F637" ];
+                _args = [ lgOutput ];
                 scale = 1.25;
                 position._props = {
                   x = 0;
@@ -236,7 +335,7 @@
             }
             {
               output = {
-                _args = [ "ASUSTek COMPUTER INC VG28UQL1A 1322131231233" ];
+                _args = [ asusOutput ];
                 scale = 1.5;
                 position._props = {
                   x = 2048;
