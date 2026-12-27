@@ -444,7 +444,8 @@
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_3",
         "nixvim": "nixvim",
-        "rex": "rex"
+        "rex": "rex",
+        "vibe-desktop": "vibe-desktop"
       }
     },
     "rust-overlay": {
@@ -507,6 +508,26 @@
       "original": {
         "owner": "pyproject-nix",
         "repo": "uv2nix",
+        "type": "github"
+      }
+    },
+    "vibe-desktop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798380727,
+        "narHash": "sha256-R0Hk+R5a02P7SzyZ1Pqzw6qNCm4hdkkbYZLNsuKliIE=",
+        "owner": "synthe102",
+        "repo": "vibe-desktop-flake",
+        "rev": "bd175e326c1a56aa768d88c403da84b61ec755ac",
+        "type": "github"
+      },
+      "original": {
+        "owner": "synthe102",
+        "repo": "vibe-desktop-flake",
         "type": "github"
       }
     }

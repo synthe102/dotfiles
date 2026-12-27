@@ -15,6 +15,7 @@ in
         self.nixosModules.workstation-hardware
         self.nixosModules.workstation-disk
         self.nixosModules.base
+        self.nixosModules.vibe-desktop
         inputs.lanzaboote.nixosModules.lanzaboote
       ];
 

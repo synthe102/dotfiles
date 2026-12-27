@@ -27,6 +27,11 @@
       url = "github:mistralai/mistral-vibe";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    vibe-desktop = {
+      # Unofficial NixOS packaging of the official Vibe Desktop .deb
+      url = "github:synthe102/vibe-desktop-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     flake-parts = {
       url = "github:hercules-ci/flake-parts/main";
