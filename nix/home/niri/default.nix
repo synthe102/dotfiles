@@ -139,7 +139,12 @@
             height = 36;
             modules-left = [ "niri/workspaces" ];
             modules-center = [ "clock" ];
-            modules-right = [ "niri/window" "pulseaudio" "tray" ];
+            modules-right = [
+              "niri/window"
+              "group/system"
+              "pulseaudio"
+              "tray"
+            ];
             "niri/window".max-length = 40;
             clock = {
               format = "{:%H:%M  %a %d/%m}";
@@ -156,6 +161,30 @@
               on-click-middle = "audio-switcher";
               on-click-right = "pavucontrol";
               scroll-step = 1;
+            };
+            # Single floating island grouping cpu / memory / disk.
+            # The group box is styled via #system (the name after "group/").
+            "group/system" = {
+              # Default orientation is "orthogonal", which stacks vertically on a top bar.
+              orientation = "horizontal";
+              modules = [
+                "cpu"
+                "memory"
+                "disk"
+              ];
+            };
+            cpu = {
+              interval = 2;
+              format = "󰻠 {usage}%";
+              tooltip-format = "CPU {usage}%  ·  {avg_frequency} GHz avg\nload average: {load1} {load5} {load15}";
+            };
+            memory = {
+              format = "󰍛 {percentage}%";
+              tooltip-format = "{used:.1f} / {total:.1f} GiB used  ·  {avail:.1f} GiB available";
+            };
+            disk = {
+              format = "󰋊 {percentage_used}%";
+              tooltip-format = "{used} of {total} used  ·  {free} free";
             };
           };
         };
@@ -177,6 +206,7 @@
           #workspaces,
           #window,
           #clock,
+          #system,
           #pulseaudio,
           #tray {
             background: #1e1e2e;
@@ -230,6 +260,25 @@
 
           #pulseaudio.muted {
             color: #f38ba8;
+          }
+
+          /* system island: cpu / memory / disk share one background */
+          #system {
+            padding: 0 4px;
+          }
+
+          #system #cpu,
+          #system #memory,
+          #system #disk {
+            margin: 0;
+            padding: 0 6px;
+            color: #a6adc8;
+          }
+
+          #system #cpu:hover,
+          #system #memory:hover,
+          #system #disk:hover {
+            color: #cdd6f4;
           }
 
           #tray { padding: 0 8px; }
