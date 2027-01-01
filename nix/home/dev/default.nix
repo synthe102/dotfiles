@@ -53,7 +53,6 @@
             uv
             obsidian
             nix-output-monitor
-            opencode
             (t3code.override {
               t3code-unwrapped = t3code.unwrapped.overrideAttrs (prev: {
                 postPatch = (prev.postPatch or "") + ''
