@@ -75,6 +75,7 @@ in
         wget
         htop
         tmux
+        talosctl
       ];
 
       users.defaultUserShell = pkgs.zsh;
