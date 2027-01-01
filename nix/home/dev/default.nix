@@ -54,6 +54,13 @@
             obsidian
             nix-output-monitor
             opencode
+            (t3code.override {
+              t3code-unwrapped = t3code.unwrapped.overrideAttrs (prev: {
+                postPatch = (prev.postPatch or "") + ''
+                  cp .env.example .env
+                '';
+              });
+            })
           ]
           ++ lib.optional config.dev.mistralVibe.enable (
             inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
