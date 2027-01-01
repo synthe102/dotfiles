@@ -76,6 +76,7 @@ in
         htop
         tmux
         talosctl
+        ghostty.terminfo # xterm-ghostty terminfo for SSH from ghostty
       ];
 
       users.defaultUserShell = pkgs.zsh;
